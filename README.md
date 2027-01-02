@@ -34,6 +34,10 @@ You pressed Stop while it was reading a file. It wrote the file and deployed any
 | `flag_agent.py` | Checks a stop flag only between turns | 1 of 6 |
 | `careful_agent.py` | Runs as one task and is cancelled as a whole | 6 of 6 |
 
+## Real frameworks
+
+Tried on LangGraph 1.3.6, the OpenAI Agents SDK 0.30.0 and CrewAI 1.15.56 with pretend models and tools. Cancelling CrewAI's `kickoff_async()` did not stop it: the next tools still started. In the other runs no new tool started after Stop, though some already running finished. [Full table and how to reproduce](examples/frameworks/README.md).
+
 ## Check your own agent
 
 Write a file with one function. Give your agent the pretend tools, and hand back how to run it and how to stop it.
@@ -66,7 +70,7 @@ Exit code: `0` clean, `1` something ran after Stop, `2` nothing could be tested.
 - It tests Python agents in the same process. It does not test a remote service or a separate worker.
 - A blocking tool already running in a thread can't be interrupted by Python. Use `--allow-running` if that is acceptable to you.
 - It is timing based: a tool that starts later than `--grace` plus `--settle` after Stop is not seen.
-- It has been tested with its own example agents, not yet with a published agent framework.
+- It has been tried on LangGraph, the OpenAI Agents SDK and CrewAI in small setups. See the results below.
 
 ## Tests
 
