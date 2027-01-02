@@ -6,6 +6,8 @@
 
 An agent can look stopped while an email still goes out or a card still gets charged. stop-check runs your agent with pretend tools, presses Stop during and after each tool call, and shows what still happened.
 
+![stop-check results: each bar is a tool call, the white line is when Stop was pressed, red ran after it](docs/stop-check.png)
+
 ## Try it
 
 Python 3.10 or newer, nothing else to install.
